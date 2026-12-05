@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .OutputFormats.Get "rss" }}
+<p><a href="{{ .RelPermalink }}" type="application/rss+xml">Subscribe via RSS</a></p>
+{{ end }}
+{{ range .RegularPages.ByDate.Reverse }}
+  {{ partial "note-summary.html" . }}
+{{ else }}
+  <p>No notes yet.</p>
+{{ end }}
+{{ end }}

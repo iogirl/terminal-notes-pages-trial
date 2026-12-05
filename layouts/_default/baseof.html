@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} · {{ site.Title }}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.55 system-ui, sans-serif; margin: 1rem auto; max-width: 42rem; padding: 0 1rem; }
+    article { border-block-end: 1px solid GrayText; padding: 0.65rem 0; }
+    time { font-size: 0.9em; }
+    .message { overflow-wrap: anywhere; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main id="content">{{ block "main" . }}{{ end }}</main>
+</body>
+</html>

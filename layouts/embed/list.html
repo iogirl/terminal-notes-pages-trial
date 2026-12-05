@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with site.GetPage "/updates" }}
+<p><a href="{{ .RelPermalink }}" target="_blank" rel="noopener">Full archive</a></p>
+{{ range first 5 .RegularPages.ByDate.Reverse }}
+  {{ partial "note-summary.html" . }}
+{{ else }}
+  <p>No notes yet.</p>
+{{ end }}
+{{ end }}
+{{ end }}
